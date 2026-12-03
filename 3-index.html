@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استور | ZA9</title>
+<meta name="description" content="تصميم بوستات وريلز وإنشاء مواقع إلكترونية بمزيج من الذكاء الاصطناعي والإبداع البشري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0a;--card:#131614;--line:#252a26;--gold:#d4af6a;--green:#5f9e84;--tx:#f4f1ea;--mut:#9aa39d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(10,11,10,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:900;font-size:20px;color:var(--gold)}
+.nav nav{display:flex;gap:18px;font-size:15px;color:var(--mut)}
+.nav nav a:hover{color:var(--gold)}
+@media(max-width:700px){.nav nav{display:none}}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:16px;padding:12px 26px;border-radius:12px;transition:transform .15s,box-shadow .25s,background .2s}
+.btn:active{transform:scale(.95)}
+.gold{background:linear-gradient(135deg,#e6c883,#b8914a);color:#16120a}
+.gold:hover{box-shadow:0 6px 24px rgba(212,175,106,.35)}
+.ghost{background:transparent;color:var(--tx);border:1px solid var(--green)}
+.ghost:hover{background:rgba(95,158,132,.15)}
+.hero{padding:56px 0 40px;display:grid;gap:30px;grid-template-columns:1.1fr .9fr;align-items:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:34px}}
+.tag{color:var(--green);font-weight:700;font-size:14px;letter-spacing:.5px}
+h1{font-size:clamp(30px,5.5vw,52px);line-height:1.25;font-weight:900;margin:8px 0 14px}
+h1 span{color:var(--gold)}
+.lead{color:var(--mut);font-size:17px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.slogan{margin-top:18px;color:var(--gold);font-size:15px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px;max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card h3{font-size:20px;margin-bottom:4px}
+.price{font-size:32px;font-weight:900;color:var(--gold)}
+.price small{font-size:14px;color:var(--mut);font-weight:400}
+.card ul{list-style:none;margin:14px 0 18px;color:#d5d9d4;font-size:15px}
+.card li:before{content:"✓ ";color:var(--green);font-weight:700}
+.badge{position:absolute;top:-12px;left:18px;background:var(--green);color:#06130d;font-size:13px;font-weight:700;padding:2px 14px;border-radius:20px}
+.pop{border-color:var(--green)}
+.offer{margin-top:20px;background:rgba(212,175,106,.1);border:1px dashed var(--gold);border-radius:14px;padding:14px 18px}
+.piece{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;color:var(--mut)}
+.piece b{color:var(--tx)}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:14px 0 6px;max-width:420px}
+.bar i{display:block}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 8px}
+.stat b{display:block;font-size:34px;color:var(--gold)}
+.stat span{color:var(--mut);font-size:14px}
+.works{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.work{aspect-ratio:1;border-radius:16px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px;text-align:center;padding:10px;background:repeating-linear-gradient(45deg,#101311,#101311 10px,#121614 10px,#121614 20px)}
+.work img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.about{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+@media(max-width:700px){.about{grid-template-columns:1fr;text-align:center}}
+.avatar{width:180px;height:180px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--mut);font-size:13px;overflow:hidden;margin:auto}
+.avatar img{width:100%;height:100%;object-fit:cover}
+form{display:grid;gap:12px}
+input,textarea,select{width:100%;background:#0e100f;border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--gold)}
+label{font-size:14px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px}
+.modal.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;width:100%;max-width:520px;margin:auto}
+.box h3{margin-bottom:12px;font-size:22px}
+.x{float:left;background:0;border:0;color:var(--mut);font-size:26px;cursor:pointer}
+.note{background:rgba(95,158,132,.12);border:1px solid var(--green);border-radius:12px;padding:10px 14px;font-size:13px;color:#cfe5da;margin:10px 0}
+.warn{background:rgba(212,175,106,.1);border-color:var(--gold);color:#f0dfb8}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--mut);font-size:14px;text-align:center}
+footer a{margin:0 8px;color:var(--gold)}
+#chatBtn{position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;z-index:60;font-size:26px;padding:0;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#chat{position:fixed;bottom:88px;left:18px;width:min(360px,calc(100vw - 36px));height:min(480px,70vh);background:var(--card);border:1px solid var(--gold);border-radius:18px;z-index:60;display:none;flex-direction:column;overflow:hidden}
+#chat.on{display:flex}
+#chat header{position:static;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;background:#0e100f}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:8px 12px;border-radius:14px;font-size:14px;white-space:pre-line}
+.m.b{background:#1d231f;align-self:flex-start}
+.m.u{background:var(--gold);color:#16120a;align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{font-family:inherit;font-size:12px;background:0;border:1px solid var(--green);color:var(--tx);border-radius:20px;padding:3px 10px;cursor:pointer}
+#cf{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+#cf input{padding:8px 12px}
+#cf button{padding:8px 14px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font-family:inherit;background:0;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:6px 14px;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold)}
+.reveal{opacity:0;transform:translateY(20px);transition:all .7s}
+.reveal.in{opacity:1;transform:none}
+.hero svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#top" class="logo" id="brandName">استور | ZA9</a>
+<nav><a href="#design">التصميم والريلز</a><a href="#web">المواقع</a><a href="#about">من أنا</a><a href="#contact">تواصل</a><a href="#" onclick="openTrack();return false">تتبع طلبك</a></nav>
+<button class="btn gold" style="padding:8px 18px;font-size:14px" onclick="openOrder()">اطلب الآن</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<div class="tag">تصميم • ريلز • مواقع بالذكاء الاصطناعي</div>
+<h1>نصنع لك <span>حضوراً رقمياً</span> يليق بطموحك</h1>
+<p class="lead">بوستات وريلز احترافية للمحلات والمشروعات الصغيرة، ومواقع إلكترونية بمزيج من سرعة الذكاء الاصطناعي ولمسة الإنسان.</p>
+<div class="cta">
+<button class="btn gold" onclick="openOrder()">اطلب خدمتك الآن</button>
+<button class="btn ghost" onclick="toggleChat(true)">تحدث مع المساعد الذكي</button>
+</div>
+<div class="slogan" id="slogan">إبداعك يبدأ من هنا، ونحن نحول أفكارك إلى واقع.</div>
+</div>
+<div>
+<svg viewBox="0 0 400 340" role="img" aria-label="رسم توضيحي لتصميم وذكاء اصطناعي">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6c883"/><stop offset="1" stop-color="#b8914a"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9e84"/><stop offset="1" stop-color="#2d5a49"/></linearGradient></defs>
+<rect x="40" y="30" width="230" height="170" rx="16" fill="#131614" stroke="#252a26"/>
+<rect x="40" y="30" width="230" height="26" rx="16" fill="#1a1f1c"/>
+<circle cx="58" cy="43" r="4" fill="#d4af6a"/><circle cx="72" cy="43" r="4" fill="#5f9e84"/><circle cx="86" cy="43" r="4" fill="#444"/>
+<rect x="60" y="74" width="120" height="12" rx="6" fill="url(#g1)"/>
+<rect x="60" y="96" width="170" height="8" rx="4" fill="#2a302c"/>
+<rect x="60" y="112" width="140" height="8" rx="4" fill="#2a302c"/>
+<rect x="60" y="136" width="70" height="28" rx="9" fill="url(#g2)"/>
+<rect x="140" y="136" width="70" height="28" rx="9" fill="none" stroke="#5f9e84"/>
+<rect x="200" y="120" width="130" height="190" rx="22" fill="#0e100f" stroke="#d4af6a" stroke-width="2"/>
+<rect x="214" y="140" width="102" height="102" rx="10" fill="url(#g1)" opacity=".92"/>
+<path d="M232 220l22-34 16 22 12-14 20 26z" fill="#16120a" opacity=".5"/>
+<circle cx="292" cy="162" r="9" fill="#16120a" opacity=".5"/>
+<rect x="214" y="254" width="70" height="8" rx="4" fill="#2a302c"/>
+<rect x="214" y="270" width="50" height="8" rx="4" fill="#2a302c"/>
+<g transform="translate(50 230)"><circle cx="30" cy="30" r="30" fill="#131614" stroke="#5f9e84"/>
+<path d="M30 14l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#5f9e84"/></g>
+<path d="M40 215q20 -30 60 -20" stroke="#d4af6a" stroke-dasharray="3 6" fill="none"/>
+</svg>
+</div>
+</div>
+
+<section id="latest"><div class="wrap reveal">
+<h2>أحدث أعمالي</h2><p class="sub">أماكن مخصصة لأعمالك الحقيقية. تُضاف الصور من لوحة الإدارة.</p>
+<div class="works" id="works"></div>
+</div></section>
+
+<section id="design"><div class="wrap reveal">
+<h2>تصميمات وريلز لمشروعك</h2>
+<p class="sub">نقدم للمحلات والمشروعات الصغيرة تصميم بوستات احترافية ومقاطع ريلز تساعدها على الظهور بشكل مميز على مواقع التواصل الاجتماعي.</p>
+<div class="grid" id="packs"></div>
+<div class="piece" id="piece"></div>
+<div class="offer" id="offer"></div>
+</div></section>
+
+<section id="web"><div class="wrap reveal">
+<h2>نصنع لك موقعك الإلكتروني</h2>
+<p class="sub">هل تريد موقعاً خاصاً بمشروعك أو متجرك أو نشاطك التجاري؟ نقدم إنشاء المواقع بمزيج من الذكاء الاصطناعي والخبرة البشرية.</p>
+<div class="bar"><i style="width:60%;background:var(--green)"></i><i style="width:40%;background:var(--gold)"></i></div>
+<div style="display:flex;gap:20px;font-size:13px;color:var(--mut);margin-bottom:20px"><span>60% ذكاء اصطناعي</span><span>40% إبداع وتنفيذ ومراجعة بشرية</span></div>
+<div class="grid">
+<div class="card"><h3>الخدمات تشمل</h3><ul>
+<li>مواقع تعريفية للشركات والأفراد</li><li>مواقع عرض المنتجات والخدمات</li><li>مواقع متاجر إلكترونية</li><li>صفحات هبوط إعلانية</li></ul></div>
+<div class="card"><h3>و أيضاً</h3><ul>
+<li>مواقع حجز وطلب خدمات</li><li>تصميم واجهات احترافية</li><li>إضافة وسائل التواصل وواتساب</li><li>تصميم متوافق مع جميع الأجهزة</li></ul></div>
+<div class="card"><h3>السعر</h3><p id="webPrice" style="color:var(--mut)"></p><br><button class="btn gold" onclick="openWeb()">اطلب إنشاء موقعك</button></div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap reveal">
+<h2>من أنا؟</h2>
+<div class="about">
+<div class="avatar" id="avatar">صورتك الشخصية</div>
+<div><h3 id="aboutName" style="color:var(--gold);font-size:22px"></h3>
+<p id="aboutBio" style="white-space:pre-line;color:#d5d9d4"></p></div>
+</div>
+</div></section>
+
+<section><div class="wrap reveal">
+<h2>أرقامي وإنجازاتي</h2><p class="sub">أرقام حقيقية فقط، تبدأ من صفر وتتحدث من لوحة الإدارة.</p>
+<div class="stats" id="stats"></div>
+</div></section>
+
+<section id="contact"><div class="wrap reveal">
+<h2>تواصل معي</h2>
+<div class="grid">
+<div class="card"><div id="links" style="display:grid;gap:10px"></div></div>
+<div class="card"><form onsubmit="return sendContact(event)">
+<input id="cn" placeholder="الاسم" required><input id="cp" placeholder="رقم الهاتف" inputmode="tel" required>
+<textarea id="cm" rows="3" placeholder="رسالتك" required></textarea>
+<label><input type="checkbox" id="cc" required style="width:auto"> أوافق على حفظ بياناتي للرد عليّ فقط</label>
+<button class="btn gold">إرسال</button></form></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<a href="#" onclick="openDoc('privacy');return false">سياسة الخصوصية</a>
+<a href="#" onclick="openDoc('terms');return false">الشروط والأحكام</a>
+<a href="#" onclick="openAdmin();return false">الإدارة</a>
+<p style="margin-top:10px">© <span id="yr"></span> <span id="fb"></span></p>
+</div></footer>
+
+<button class="btn gold" id="chatBtn" onclick="toggleChat()" aria-label="المساعد الذكي">💬</button>
+<div id="chat"><header><span>المساعد الذكي</span><button class="x" style="float:none;font-size:20px" onclick="toggleChat(false)">×</button></header>
+<div id="msgs"></div>
+<div class="chips"><button>الباقات</button><button>الأسعار</button><button>طرق الدفع</button><button>اطلب خدمة</button></div>
+<form id="cf" onsubmit="return askBot(event)"><input id="ci" placeholder="اكتب سؤالك..." autocomplete="off"><button class="btn gold">إرسال</button></form></div>
+
+<div class="modal" id="mOrder"><div class="box">
+<button class="x" onclick="closeM('mOrder')">×</button><h3>اطلب خدمتك</h3>
+<form onsubmit="return submitOrder(event)">
+<input id="on" placeholder="اسمك" required>
+<input id="op" placeholder="رقم الهاتف (واتساب)" inputmode="tel" required>
+<select id="os" onchange="fillPacks()"></select>
+<select id="opk"></select>
+<textarea id="od" rows="3" placeholder="تفاصيل الطلب (نوع النشاط، الألوان، ما تريده)"></textarea>
+<select id="opay" onchange="payInfo()"></select>
+<div id="payBox" class="note"></div>
+<div id="rcpt"><label>صورة إيصال التحويل (اختياري عند الدفع بتحويل)</label><input type="file" id="of" accept="image/*"></div>
+<label><input type="checkbox" id="oc" required style="width:auto"> أوافق على حفظ بياناتي لتنفيذ طلبي والتواصل معي</label>
+<button class="btn gold">تأكيد الطلب</button></form>
+<div class="note warn">رفع الإيصال لا يعني أن الدفع تم. يتم التحقق من التحويل يدوياً قبل تغيير الحالة إلى «مدفوع».</div>
+</div></div>
+
+<div class="modal" id="mWeb"><div class="box">
+<button class="x" onclick="closeM('mWeb')">×</button><h3>اطلب إنشاء موقعك</h3>
+<form onsubmit="return submitWeb(event)">
+<input id="wn" placeholder="اسمك" required><input id="wp" placeholder="رقم الهاتف" inputmode="tel" required>
+<textarea id="wi" rows="3" placeholder="فكرة الموقع" required></textarea>
+<input id="wb" placeholder="الميزانية التقريبية (جنيه)">
+<label><input type="checkbox" id="wc" required style="width:auto"> أوافق على حفظ بياناتي للتواصل معي</label>
+<button class="btn gold">إرسال الطلب</button></form></div></div>
+
+<div class="modal" id="mTrack"><div class="box"><button class="x" onclick="closeM('mTrack')">×</button><div id="trackBody"></div></div></div>
+<div class="modal" id="mDoc"><div class="box"><button class="x" onclick="closeM('mDoc')">×</button><div id="docBody" style="font-size:14px;color:#d5d9d4"></div></div></div>
+<div class="modal" id="mAdmin"><div class="box" style="max-width:860px"><button class="x" onclick="closeM('mAdmin')">×</button><div id="adminBody"></div></div></div>
+
+<script>
+/* وضع المعاينة: كل البيانات تُحفظ في متصفحك فقط. الربط الحقيقي (قاعدة بيانات، إشعارات، ذكاء اصطناعي، دفع) يحتاج حسابات ومفاتيح. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF={
+ brand:'استور | ZA9',slogan:'إبداعك يبدأ من هنا، ونحن نحول أفكارك إلى واقع.',
+ packs:[{id:'p1',name:'باقة البداية',price:250,pop:false,items:['4 بوستات في الشهر','تعديلان لكل بوست']},
+  {id:'p2',name:'باقة الشهر',price:650,pop:true,items:['8 بوستات','2 ريلز','توفير 300 جنيه عن سعر القطعة']},
+  {id:'p3',name:'باقة المحل الكامل',price:1000,pop:false,items:['12 بوست','3 ريلز','كتابة كلام مناسب لكل بوست','توفير 425 جنيهاً']}],
+ postPrice:75,reelPrice:175,delivery:'48 ساعة',trial:50,
+ webPrice:'',
+ aboutName:'اسمك هنا',aboutBio:'أنا صاحب هذا المشروع، أعمل على تقديم حلول رقمية تساعد الأفراد وأصحاب المشروعات على تطوير أعمالهم والظهور بصورة احترافية على الإنترنت.\n\nأجمع بين قوة الذكاء الاصطناعي والإبداع البشري لتقديم خدمات تصميم وإنشاء مواقع إلكترونية بجودة عالية.\n\nهدفي هو تحويل أفكار العملاء إلى مشاريع رقمية حقيقية.',
+ avatar:'',works:[],
+ stats:{clients:0,designs:0,sites:0,done:0,years:0},
+ contact:{wa:'201277981722',phone:'01277981722',tg:'',fb:'',ig:''},
+ pay:[{name:'إنستاباي',info:'',on:true},{name:'فودافون كاش',info:'',on:true}]
+};
+const ADMIN_EMAIL='amrmido781@gmail.com';
+let S={...DEF},ORD=[],MSG=[],CHAT=[];
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(){if(AUTH&&window.fb)window.fb.saveSettings(S).catch(e=>alert('تعذر الحفظ: '+(e.code||e.message)))}
+window.onFbReady=async()=>{try{const d=await window.fb.getSettings();if(d)S={...DEF,...d,stats:{...DEF.stats,...(d.stats||{})},contact:{...DEF.contact,...(d.contact||{})}};}catch(e){console.warn(e)}render()};
+function orderId(){const a=new Uint8Array(12);crypto.getRandomValues(a);return [...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,20)}
+const STL={new:'جديد',unconfirmed:'غير مؤكد'};const fixO=o=>({...o,status:STL[o.status]||o.status,paid:STL[o.paid]||o.paid,updates:o.updates||[]});
+function shrink(file,max,q){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+const money=n=>Number(n).toLocaleString('ar-EG')+' جنيه';
+const STAT_L={clients:'عدد العملاء',designs:'تصميمات منفذة',sites:'مواقع تم إنشاؤها',done:'طلبات مكتملة',years:'سنوات الخبرة'};
+
+function render(){
+ document.title=(S.brand&&S.brand!==DEF.brand?S.brand+' | ':'')+'تصميم وريلز ومواقع بالذكاء الاصطناعي';
+ $('brandName').textContent=S.brand;$('fb').textContent=S.brand;$('yr').textContent=new Date().getFullYear();
+ $('slogan').textContent=S.slogan;
+ $('packs').innerHTML=S.packs.map(p=>`<div class="card ${p.pop?'pop':''}">${p.pop?'<span class="badge">الأكثر طلباً</span>':''}<h3>${esc(p.name)}</h3><div class="price">${Number(p.price).toLocaleString('ar-EG')} <small>جنيه شهرياً</small></div><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><button class="btn ${p.pop?'gold':'ghost'}" onclick="openOrder('design','${p.id}')">اشترك الآن</button></div>`).join('');
+ $('piece').innerHTML=`<span>البوست: <b>${money(S.postPrice)}</b></span><span>الريل: <b>${money(S.reelPrice)}</b></span><span>مدة التسليم: <b>${esc(S.delivery)}</b></span>`;
+ $('offer').innerHTML=`🎁 <b>عرض خاص:</b> أول بوست بـ ${money(S.trial)} فقط لتجربة الخدمة، وإذا أعجبتك النتيجة يمكنك الاستمرار. <a href="#" style="color:var(--gold)" onclick="openOrder('trial');return false">جرّب الآن</a>`;
+ $('webPrice').textContent=S.webPrice?('يبدأ من '+money(S.webPrice)):'يُحدد السعر حسب فكرتك. أرسل طلبك وسنرد عليك بعرض مناسب.';
+ $('aboutName').textContent=S.aboutName;$('aboutBio').textContent=S.aboutBio;
+ $('avatar').innerHTML=S.avatar?`<img src="${esc(S.avatar)}" alt="">`:'صورتك الشخصية';
+ $('works').innerHTML=S.works.length?S.works.map(w=>`<div class="work"><img src="${esc(w)}" alt="عمل سابق" loading="lazy"></div>`).join(''):Array(4).fill('<div class="work">مكان صورة عمل سابق<br>تُضاف من لوحة الإدارة</div>').join('');
+ $('stats').innerHTML=Object.keys(STAT_L).map(k=>`<div class="stat"><b data-n="${S.stats[k]||0}">0</b><span>${STAT_L[k]}</span></div>`).join('');
+ const c=S.contact,L=[];
+ if(c.wa)L.push(`<a class="btn gold" href="https://wa.me/${c.wa.replace(/\D/g,'')}" target="_blank" rel="noopener">واتساب مباشر</a>`);else L.push('<span class="btn ghost" style="opacity:.6">واتساب (يُضاف من الإدارة)</span>');
+ if(c.phone)L.push(`<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`);
+ [['tg','تيليجرام'],['fb','فيسبوك'],['ig','إنستجرام']].forEach(([k,n])=>{if(c[k])L.push(`<a href="${esc(c[k])}" target="_blank" rel="noopener">${n}</a>`)});
+ if(L.length<2)L.push('<small style="color:var(--mut)">باقي الروابط تُضاف من لوحة الإدارة.</small>');
+ $('links').innerHTML=L.join('');
+ counters();
+}
+function counters(){document.querySelectorAll('[data-n]').forEach(e=>{const t=+e.dataset.n;if(!t){e.textContent='0';return}let v=0;const st=Math.max(1,Math.ceil(t/40));const i=setInterval(()=>{v=Math.min(t,v+st);e.textContent=v.toLocaleString('ar-EG');if(v>=t)clearInterval(i)},30)})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+function closeM(id){$(id).classList.remove('on')}
+function openM(id){$(id).classList.add('on')}
+
+/* الطلبات */
+function openOrder(kind,pid){
+ $('os').innerHTML='<option value="design">تصميمات وريلز</option><option value="web">إنشاء موقع</option>';
+ $('os').value=kind==='web'?'web':'design';fillPacks();
+ if(kind==='trial')$('opk').value='trial';else if(pid)$('opk').value=pid;
+ $('opay').innerHTML=S.pay.filter(p=>p.on).map(p=>`<option>${esc(p.name)}</option>`).join('')+'<option value="لاحقاً">أتفق على الدفع لاحقاً</option>';
+ payInfo();openM('mOrder');
+}
+function fillPacks(){
+ if($('os').value==='web')$('opk').innerHTML='<option value="web">يُحدد السعر بعد مراجعة الطلب</option>';
+ else $('opk').innerHTML=`<option value="trial">تجربة أول بوست (${money(S.trial)})</option>`+S.packs.map(p=>`<option value="${p.id}">${esc(p.name)} (${money(p.price)})</option>`).join('')+`<option value="post">بوست واحد (${money(S.postPrice)})</option><option value="reel">ريل واحد (${money(S.reelPrice)})</option>`;
+}
+function amountFor(v){if(v==='trial')return S.trial;if(v==='post')return S.postPrice;if(v==='reel')return S.reelPrice;if(v==='web')return 0;const p=S.packs.find(x=>x.id===v);return p?p.price:0}
+function payInfo(){const p=S.pay.find(x=>x.name===$('opay').value);$('payBox').textContent=p?(p.info?`حوّل على: ${p.info} ثم ارفع صورة الإيصال.`:'رقم التحويل لم يُضف بعد من لوحة الإدارة.'):'سنتفق معك على طريقة الدفع عبر واتساب.'}
+async function submitOrder(e){e.preventDefault();const btn=e.target.querySelector('button.gold');btn.disabled=true;
+ try{const f=$('of').files[0];let rd='';if(f)rd=await shrink(f,900,.6);
+ const o={t:Date.now(),name:$('on').value.trim(),phone:$('op').value.trim(),service:$('os').value,pack:$('opk').selectedOptions[0].textContent,amount:amountFor($('opk').value),details:$('od').value.trim(),pay:$('opay').value,receipt:f?f.name:'',receiptData:rd,status:'new',paid:'unconfirmed',updates:[]};
+ const id=orderId();await window.fb.createOrder(id,o);closeM('mOrder');e.target.reset();
+ $('trackBody').innerHTML=`<h3>تم تسجيل طلبك ✅</h3><p>رقم الطلب:<br><b style="color:var(--gold);font-size:18px;word-break:break-all">${id}</b><br>احتفظ به لمتابعة الحالة.</p><div class="note">حالة الدفع: غير مؤكد. تتحول إلى «مدفوع» بعد التحقق اليدوي من التحويل.</div>`;openM('mTrack');
+ }catch(err){alert('تعذر إرسال الطلب، حاول مرة أخرى. ('+(err.code||err.message)+')')}btn.disabled=false;return false}
+async function submitWeb(e){e.preventDefault();const btn=e.target.querySelector('button.gold');btn.disabled=true;
+ try{const o={t:Date.now(),name:$('wn').value.trim(),phone:$('wp').value.trim(),service:'web',pack:'إنشاء موقع',amount:0,details:'الفكرة: '+$('wi').value+'\nالميزانية: '+($('wb').value||'غير محددة'),pay:'-',receipt:'',status:'new',paid:'unconfirmed',updates:[]};
+ const id=orderId();await window.fb.createOrder(id,o);closeM('mWeb');e.target.reset();
+ $('trackBody').innerHTML=`<h3>وصل طلبك ✅</h3><p>رقم الطلب:<br><b style="color:var(--gold);font-size:18px;word-break:break-all">${id}</b><br>سنتواصل معك بعرض سعر مناسب.</p>`;openM('mTrack');
+ }catch(err){alert('تعذر إرسال الطلب، حاول مرة أخرى. ('+(err.code||err.message)+')')}btn.disabled=false;return false}
+function openTrack(){$('trackBody').innerHTML='<h3>تتبع طلبك</h3><form onsubmit="return doTrack(event)"><input id="tid" placeholder="رقم الطلب" required><button class="btn gold">بحث</button></form><div id="tres" style="margin-top:12px"></div>';openM('mTrack')}
+async function doTrack(e){e.preventDefault();const id=$('tid').value.trim();$('tres').textContent='...';try{const o=await window.fb.getOrder(id);if(!o){$('tres').textContent='لا يوجد طلب بهذا الرقم.';return false}const x=fixO(o);$('tres').innerHTML=`<div class="note">حالة الطلب: <b>${esc(x.status)}</b><br>حالة الدفع: <b>${esc(x.paid)}</b></div>`+(x.updates.length?x.updates.map(u=>`<p style="font-size:14px">• ${esc(u.text)}</p>`).join(''):'')}catch(err){$('tres').textContent='تعذر البحث.'}return false}
+function openWeb(){openM('mWeb')}
+async function sendContact(e){e.preventDefault();const f=e.target;try{await window.fb.addMessage({t:Date.now(),name:$('cn').value.trim(),phone:$('cp').value.trim(),text:$('cm').value.trim()});f.reset();alert('وصلت رسالتك. شكراً لك.')}catch(err){alert('تعذر الإرسال، حاول مرة أخرى.')}return false}
+
+/* المساعد: في المعاينة يرد بقواعد مبنية على بيانات الموقع الفعلية. الربط بنموذج ذكاء اصطناعي حقيقي يحتاج مفتاح API وخادماً وسيطاً. */
+function bot(q){
+ q=q.replace(/[ًٌٍَُِّْ]/g,'');
+ const packs=S.packs.map(p=>`• ${p.name}: ${money(p.price)} شهرياً (${p.items.join('، ')})`).join('\n');
+ if(/باق|اشتراك/.test(q))return 'الباقات الشهرية:\n'+packs;
+ if(/سعر|اسعار|بكام|كام|تكلف/.test(q))return `${packs}\n• البوست: ${money(S.postPrice)}\n• الريل: ${money(S.reelPrice)}\n• أول بوست تجربة: ${money(S.trial)}\n`+(S.webPrice?`• المواقع: من ${money(S.webPrice)}`:'• المواقع: السعر يتحدد حسب الفكرة بعد مراجعة الطلب.');
+ if(/دفع|ادفع|انستا|فودافون|تحويل/.test(q)){const on=S.pay.filter(p=>p.on).map(p=>p.name);return 'طرق الدفع المتاحة: '+(on.join('، ')||'لم تُضف بعد')+'.\nبعد التحويل ارفع صورة الإيصال، ويتم التحقق منه يدوياً قبل تأكيد الدفع.'}
+ if(/موقع|مواقع|متجر/.test(q))return 'ننشئ مواقع تعريفية ومتاجر وصفحات هبوط ومواقع حجز بمزيج ذكاء اصطناعي وتنفيذ بشري. السعر يتحدد بعد معرفة فكرتك. اضغط «اطلب إنشاء موقعك» وسنرد عليك.';
+ if(/اطلب|طلب|اشترك|احجز/.test(q)){setTimeout(()=>openOrder(),400);return 'تمام، فتحتلك نموذج الطلب.'}
+ if(/تسليم|مدة|ميعاد|وقت/.test(q))return `مدة التسليم المعتادة ${S.delivery}، والموعد النهائي يتأكد معك عند الطلب.`;
+ if(/ريل|بوست|تصميم/.test(q))return 'نصمم بوستات وريلز للمحلات والمشروعات الصغيرة.\n'+packs;
+ if(/اختار|انسب|مناسب|ايه/.test(q))return 'لو لسه بتبدأ: جرّب أول بوست بـ '+money(S.trial)+'. لو محتاج محتوى منتظم: باقة البداية. وللمحل الكامل: باقة المحل الكامل.';
+ if(/سلام|اهلا|مرحبا|هاي/.test(q))return 'أهلاً بيك! أقدر أعرّفك بالباقات والأسعار وأسجل طلبك.';
+ return 'مش متأكد من الإجابة دي. تقدر تسيب رسالتك في نموذج «تواصل معي» أو تسأل عن الباقات والأسعار وطرق الدفع.';
+}
+function addMsg(t,w){const d=document.createElement('div');d.className='m '+w;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9}
+function toggleChat(v){const c=$('chat');const on=v===undefined?!c.classList.contains('on'):v;c.classList.toggle('on',on);if(on&&!$('msgs').children.length)addMsg('أهلاً بيك 👋 أنا المساعد الذكي. اسألني عن الباقات والأسعار وطرق الدفع، وأسجل لك طلبك.','b')}
+function askBot(e){e.preventDefault();const q=$('ci').value.trim();if(!q)return false;addMsg(q,'u');$('ci').value='';const a=bot(q);setTimeout(()=>addMsg(a,'b'),350);return false}
+document.querySelector('.chips').onclick=e=>{if(e.target.tagName==='BUTTON'){$('ci').value=e.target.textContent;askBot(new Event('s'))}};
+
+/* صفحات قانونية */
+function openDoc(k){
+ const T={privacy:['سياسة الخصوصية','نجمع فقط البيانات التي تدخلها بنفسك (الاسم، رقم الهاتف، تفاصيل الطلب، صورة الإيصال) لتنفيذ طلبك والتواصل معك. لا نبيع بياناتك ولا نشاركها مع أي طرف بدون موافقتك، ويصل إليها صاحب الموقع فقط. يمكنك طلب حذف بياناتك في أي وقت عبر التواصل معنا.'],
+ terms:['الشروط والأحكام','الأسعار قابلة للتعديل قبل تأكيد الطلب. لا يُعتبر الطلب مدفوعاً إلا بعد التحقق من التحويل. مواعيد التسليم تُؤكد مع العميل عند بدء التنفيذ. عدد التعديلات حسب الباقة. (هذا نص مبدئي يُراجع قبل الإطلاق.)']};
+ $('docBody').innerHTML=`<h3>${T[k][0]}</h3><p>${T[k][1]}</p>`;openM('mDoc')}
+
+/* الإدارة: الدخول بحساب جوجل، والحماية الفعلية في قواعد Firestore */
+let AUTH=false,TAB='orders';
+async function openAdmin(){openM('mAdmin');adminView()}
+async function loadAdmin(){const [o,m]=await Promise.all([window.fb.listOrders(),window.fb.listMessages()]);ORD=o.map(fixO);MSG=m}
+async function adminView(){
+ const A=$('adminBody');
+ if(!AUTH){A.innerHTML=`<h3>لوحة الإدارة</h3><p style="color:var(--mut);margin:8px 0 14px">الدخول لصاحب الموقع فقط بحساب جوجل.</p><button class="btn gold" onclick="adminLogin()">الدخول بحساب جوجل</button><p id="aerr" style="color:#e88;margin-top:10px"></p>`;return}
+ const tabs=[['orders','الطلبات'],['stats','الإحصائيات'],['prices','الأسعار والخدمات'],['content','النصوص والتواصل'],['works','الأعمال والصور'],['pay','الدفع'],['msgs','الرسائل']];
+ let body='';
+ if(TAB==='orders')body=ORD.length?`<table><tr><th>الطلب</th><th>العميل</th><th>الخدمة</th><th>المبلغ</th><th>الحالة</th></tr>${ORD.map((o,i)=>`<tr><td>${o.id}<br><small>${new Date(o.t).toLocaleString('ar-EG')}</small></td><td>${esc(o.name)}<br><a style="color:var(--gold)" target="_blank" rel="noopener" href="https://wa.me/${o.phone.replace(/\D/g,'').replace(/^0/,'20')}">${esc(o.phone)}</a></td><td>${esc(o.pack)}<br><small>${esc(o.details)}</small>${o.receipt?`<br><small>إيصال: ${esc(o.receipt)}</small>${o.receiptData?`<br><a href="${esc(o.receiptData)}" target="_blank" rel="noopener" style="color:var(--gold)">عرض الإيصال</a>`:''}`:''}</td><td>${o.amount?money(o.amount):'-'}<br><small>${esc(o.pay)}</small></td><td><select onchange="setO(${i},'status',this.value)">${['جديد','قيد التنفيذ','تم التسليم','ملغي'].map(s=>`<option ${s==o.status?'selected':''}>${s}</option>`).join('')}</select><br><select onchange="setO(${i},'paid',this.value)" style="margin-top:4px">${['غير مؤكد','معلق للتحقق','مدفوع','مرفوض'].map(s=>`<option ${s==o.paid?'selected':''}>${s}</option>`).join('')}</select><button class="btn ghost" style="padding:4px 10px;font-size:12px;margin-top:4px" onclick="upd(${i})">إرسال تحديث</button></td></tr>`).join('')}</table>`:'<p style="color:var(--mut)">لا توجد طلبات بعد.</p>';
+ if(TAB==='stats'){const paid=ORD.filter(o=>o.paid==='مدفوع');body=`<div class="stats"><div class="stat"><b>${ORD.length}</b><span>كل الطلبات</span></div><div class="stat"><b>${ORD.filter(o=>o.status==='جديد').length}</b><span>جديدة</span></div><div class="stat"><b>${paid.length}</b><span>مدفوعة</span></div><div class="stat"><b>${paid.reduce((a,o)=>a+o.amount,0)}</b><span>إجمالي المدفوع (جنيه)</span></div></div><h4 style="margin:18px 0 8px">أرقام الصفحة الرئيسية</h4><form onsubmit="return saveStats(event)" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">${Object.keys(STAT_L).map(k=>`<div><label>${STAT_L[k]}</label><input type="number" min="0" name="${k}" value="${S.stats[k]||0}"></div>`).join('')}<button class="btn gold" style="align-self:end">حفظ</button></form>`}
+ if(TAB==='prices')body=`<form onsubmit="return savePrices(event)">${S.packs.map((p,i)=>`<div class="card"><label>اسم الباقة</label><input name="pn${i}" value="${esc(p.name)}"><label>السعر الشهري</label><input type="number" name="pp${i}" value="${p.price}"><label>المميزات (سطر لكل ميزة)</label><textarea name="pi${i}" rows="3">${esc(p.items.join('\n'))}</textarea><label><input type="checkbox" style="width:auto" name="po${i}" ${p.pop?'checked':''}> شارة «الأكثر طلباً»</label><button type="button" class="btn ghost" style="padding:4px 10px;font-size:12px" onclick="delPack(${i})">حذف الباقة</button></div>`).join('')}<button type="button" class="btn ghost" onclick="addPack()">+ إضافة باقة</button><label>سعر البوست</label><input type="number" name="post" value="${S.postPrice}"><label>سعر الريل</label><input type="number" name="reel" value="${S.reelPrice}"><label>سعر التجربة</label><input type="number" name="trial" value="${S.trial}"><label>مدة التسليم</label><input name="del" value="${esc(S.delivery)}"><label>سعر المواقع (اتركه فارغاً لعدم عرض سعر)</label><input type="number" name="web" value="${S.webPrice}"><button class="btn gold">حفظ</button></form>`;
+ if(TAB==='content'){const c=S.contact;body=`<form onsubmit="return saveContent(event)"><label>اسم البراند</label><input name="brand" value="${esc(S.brand)}"><label>الشعار</label><input name="slogan" value="${esc(S.slogan)}"><label>اسمك</label><input name="an" value="${esc(S.aboutName)}"><label>النبذة</label><textarea name="ab" rows="5">${esc(S.aboutBio)}</textarea><label>واتساب (بصيغة دولية 2010xxxxxxx)</label><input name="wa" value="${esc(c.wa)}"><label>الهاتف</label><input name="ph" value="${esc(c.phone)}"><label>تيليجرام (رابط)</label><input name="tg" value="${esc(c.tg)}"><label>فيسبوك (رابط)</label><input name="fb" value="${esc(c.fb)}"><label>إنستجرام (رابط)</label><input name="ig" value="${esc(c.ig)}"><button class="btn gold">حفظ</button></form>`}
+ if(TAB==='works')body=`<label>صورتك الشخصية</label><input type="file" accept="image/*" onchange="imgUp(this,'avatar')"><label style="display:block;margin-top:12px">إضافة صورة عمل</label><input type="file" accept="image/*" onchange="imgUp(this,'work')"><div class="works" style="margin-top:14px">${S.works.map((w,i)=>`<div class="work"><img src="${esc(w)}"><button class="btn ghost" style="position:absolute;padding:2px 10px" onclick="S.works.splice(${i},1);save();render();adminView()">حذف</button></div>`).join('')}</div>`;
+ if(TAB==='pay')body=`<form onsubmit="return savePay(event)">${S.pay.map((p,i)=>`<div class="card"><label><input type="checkbox" style="width:auto" name="on${i}" ${p.on?'checked':''}> ${esc(p.name)}</label><input name="pi${i}" placeholder="رقم التحويل / الحساب" value="${esc(p.info)}"></div>`).join('')}<button class="btn gold">حفظ</button></form><div class="note warn">الحالة «مدفوع» تُختار يدوياً بعد التأكد من وصول المبلغ. لا يوجد ربط ببوابة دفع.</div>`;
+ if(TAB==='msgs')body=`<h4>رسائل التواصل</h4>${MSG.map(m=>`<p style="border-bottom:1px solid var(--line);padding:6px 0"><b>${esc(m.name)}</b> ${esc(m.phone)}<br>${esc(m.text)}</p>`).join('')||'<p style="color:var(--mut)">لا توجد رسائل.</p>'}`;
+ A.innerHTML=`<h3>لوحة الإدارة <button class="btn ghost" style="padding:2px 12px;font-size:13px;float:left;margin-left:30px" onclick="adminLogout()">خروج</button></h3><div class="note warn">الإشعارات الفورية (تيليجرام) غير مربوطة بعد. افتح هذه اللوحة لمشاهدة الطلبات الجديدة. <button class="btn ghost" style="padding:2px 12px;font-size:13px" onclick="loadAdmin().then(adminView)">تحديث</button></div><div class="tabs">${tabs.map(([k,n])=>`<button class="${k===TAB?'on':''}" onclick="TAB='${k}';adminView()">${n}</button>`).join('')}</div>${body}`;
+}
+async function adminLogin(){try{const u=await window.fb.login();if((u.email||'').toLowerCase()!==ADMIN_EMAIL){await window.fb.logout();$('aerr').textContent='هذا الحساب غير مصرح له.';return}AUTH=true;$('adminBody').innerHTML='جارٍ التحميل...';await loadAdmin();adminView()}catch(err){const m=$('aerr');if(m)m.textContent='تعذر الدخول: '+(err.code||err.message)}}
+function adminLogout(){AUTH=false;ORD=[];MSG=[];window.fb.logout();adminView()}
+function setO(i,k,v){ORD[i][k]=v;window.fb.updateOrder(ORD[i].id,{[k]:v}).catch(e=>alert('تعذر الحفظ'))}
+function upd(i){const t=prompt('نص التحديث للعميل (يظهر له عند تتبع الطلب برقمه):');if(t){ORD[i].updates.push({t:Date.now(),text:t});window.fb.updateOrder(ORD[i].id,{updates:ORD[i].updates}).then(()=>alert('تم الحفظ. العميل يراه عند تتبع الطلب برقمه.')).catch(()=>alert('تعذر الحفظ'))}}
+function saveStats(e){e.preventDefault();const f=new FormData(e.target);Object.keys(STAT_L).forEach(k=>S.stats[k]=Math.max(0,+f.get(k)||0));save();render();alert('تم');return false}
+function savePrices(e){e.preventDefault();const f=new FormData(e.target);S.packs.forEach((p,i)=>{p.name=f.get('pn'+i);p.price=+f.get('pp'+i)||0;p.items=f.get('pi'+i).split('\n').map(s=>s.trim()).filter(Boolean);p.pop=!!f.get('po'+i)});S.postPrice=+f.get('post')||0;S.reelPrice=+f.get('reel')||0;S.trial=+f.get('trial')||0;S.delivery=f.get('del');S.webPrice=f.get('web')?+f.get('web'):'';save();render();alert('تم');return false}
+function addPack(){S.packs.push({id:'p'+Date.now(),name:'باقة جديدة',price:0,pop:false,items:[]});save();render();adminView()}
+function delPack(i){if(confirm('حذف الباقة؟')){S.packs.splice(i,1);save();render();adminView()}}
+function saveContent(e){e.preventDefault();const f=new FormData(e.target);S.brand=f.get('brand')||DEF.brand;S.slogan=f.get('slogan');S.aboutName=f.get('an');S.aboutBio=f.get('ab');S.contact={wa:f.get('wa'),phone:f.get('ph'),tg:f.get('tg'),fb:f.get('fb'),ig:f.get('ig')};save();render();alert('تم');return false}
+function savePay(e){e.preventDefault();const f=new FormData(e.target);S.pay.forEach((p,i)=>{p.on=!!f.get('on'+i);p.info=f.get('pi'+i)});save();render();alert('تم');return false}
+function imgUp(inp,k){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=800,s=Math.min(1,m/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);if(k==='avatar')S.avatar=d;else S.works.push(d);save();render();adminView()};im.src=r.result};r.readAsDataURL(f)}
+render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getFirestore,doc,getDoc,setDoc,getDocs,collection,query,orderBy,updateDoc,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyB_BI68MydTgHbGUlEF7ohpA0LbjbuhRDc",authDomain:"za9-store.firebaseapp.com",projectId:"za9-store",storageBucket:"za9-store.firebasestorage.app",messagingSenderId:"1004614451028",appId:"1:1004614451028:web:8473a90027f7ee787312c1"});
+const db=getFirestore(app),auth=getAuth(app);
+window.fb={
+ async getSettings(){const d=await getDoc(doc(db,'settings','main'));return d.exists()?d.data():null},
+ saveSettings(S){return setDoc(doc(db,'settings','main'),JSON.parse(JSON.stringify(S)))},
+ createOrder(id,o){return setDoc(doc(db,'orders',id),o)},
+ async getOrder(id){const d=await getDoc(doc(db,'orders',id));return d.exists()?{id,...d.data()}:null},
+ async listOrders(){const s=await getDocs(query(collection(db,'orders'),orderBy('t','desc')));return s.docs.map(d=>({id:d.id,...d.data()}))},
+ updateOrder(id,p){return updateDoc(doc(db,'orders',id),p)},
+ addMessage(m){return addDoc(collection(db,'messages'),m)},
+ async listMessages(){const s=await getDocs(query(collection(db,'messages'),orderBy('t','desc')));return s.docs.map(d=>d.data())},
+ async login(){const r=await signInWithPopup(auth,new GoogleAuthProvider());return r.user},
+ logout(){return signOut(auth)}
+};
+if(window.onFbReady)window.onFbReady();
+</script>
+</body>
+</html>
